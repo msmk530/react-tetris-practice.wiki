@@ -1,2 +1,2 @@
-React Tetris Practice Wiki!!
+# React Tetris Practice Wiki !!
 
