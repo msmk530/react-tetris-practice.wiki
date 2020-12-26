@@ -34,6 +34,8 @@ Display 컴포넌트는 게임의 현황을 알려주는 여러 컨텐츠들을 
 
 없앤 rows에 따른 Score와 게임 Level등을 표기할 때 사용한다.<br>
 
+GameOver시에는 게임이 끝났음을 알리는 Display를 보여준다.<br> 
+
 ### 5️⃣ StartButton
 
 게임 시작을 위한 버튼 역할을 하는 컴포넌트이다.
