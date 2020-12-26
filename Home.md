@@ -1,6 +1,11 @@
-# React Tetris Practice Wiki !!
+# React Tetris Practice Wiki !
 
-## [Components](https://github.com/msmk530/react-tetris-practice/wiki/Components)
+리액트로 1인용 테트리스를 구현한 미니프로젝트입니다.<br>
 
-## [Hooks](https://github.com/msmk530/react-tetris-practice/wiki/Hooks)
+다양한 레퍼런스를 참고하고, 이해하며 구현하였습니다.<br>
+
+
+### [Components](https://github.com/msmk530/react-tetris-practice/wiki/Components)
+
+### [Hooks](https://github.com/msmk530/react-tetris-practice/wiki/Hooks)
 
