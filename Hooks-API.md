@@ -22,4 +22,4 @@ Tetris가 이러한 목적에 부합한 프로젝트라고 판단한 이유는 <
 
 #### 5️⃣ useMemo
 
-+) React.memo
+#### +) React.memo
