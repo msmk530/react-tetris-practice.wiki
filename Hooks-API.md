@@ -136,9 +136,91 @@ useState나 useContext로 선언하는 방법, const나 let으로 선언하는 �
 
 컴포넌트 내부에서 관리하는 변수인데, 값이 바뀔 때마다 렌더링이 필요하면 useState 를 쓰면 되고 아닐 경우 useRef 를 써야한다고 생각하면 되겠다.<br>
 
-#### 4️⃣ useCallback, useMemo 그리고 React.memo
+#### 4️⃣ 최적화를 위한 옵션들
 
 참고자료 :<br>
 
 [React 최적화, useMemo, useCallback, React.memo](https://ssangq.netlify.app/posts/react-memo-useMemo-useCallback)<br>
 
+이 기능들은 사실상 Tetris 게임을 구현해보게된 계기라고 할 수 있다.<br>
+
+사실 최근 진행했던 프로젝트에서도 렌더링 최적화를 고려하지 않았던것은 아니다.<br>
+
+최적화를 진행하기 위해 다양한 자료를 접하였는데, 공통적으로 하는 말이 '최적화는 미리 하는 것이 아니라, 문제가 발생하였을 때 하는 것이 좋다.'였다.<br>
+
+마침 Dead Line이 있는 프로젝트였기 때문에, 문제가 발생하기 전까지는 최적화를 뒤로 미루기로 결정이 되었었다.<br>
+
+끝날때까지 별다른 이슈가 없어서 최적화에 대한 필요성을 느끼지 못하고 해당 프로젝트는 마무리가 되었었다.<br>
+
+본론으로 돌아와서 글의 초반에 언급했듯이 Tetris게임은 실질적인 문제가 발생하는 것과는 별개로 최적화를 연습하기 좋은 예제라고 판단하였다.<br>
+
+useCallback과 useMemo, React.memo는 가장 대표적인 최적화 옵션들이다.<br>
+
+학습을 하며 이 세가지 모두 결론적으는 Memoization을 기반으로 동작한다는 것을 알게 되었다.<br>
+
+Memoziation이란 쉽게 말해서 값을 메모리에 저장해 둠으로써 중복되는 연산을 제거하는 기술이다.<br>
+
+그렇다면 각각이 무엇을 메모리에 저장해두고 재사용하는지 알면, 상황에 맞게 사용할 수 있겠다.<br>
+
+#### 📌 React.memo
+
+먼저, React.memo의 경우 props가 바뀌지 않는다면 리렌더링을 막아준다.<br>
+
+이 프로젝트에서는 게임판의 한 칸을 차지하는 Cell에 대해서 React.memo를 사용해 주엇다.<br>
+
+```javascript
+const Cell = ({ type }) => (
+  <StyledCell type={type} color={TETROMINOS[type].color} />
+);
+
+export default React.memo(Cell);
+```
+
+바로 이 부분인데 게임의 한 칸은 테트로미노가 채워지기 전까지는 늘 type이 동일하며, 채워진 이후에는 게임이 끝날때까지 변할일이 없다.<br>
+
+따라서, 테트로미노가 한 칸 움직일때마다 리렌더링 될 필요가 없는 것이다.<br> 
+
+결론적으로 React.memo는 렌더링된 결과 자체를 Memoizing하고 있다가, props의 변경이 없는 경우에 재사용하는 것이다.<br>
+
+(여기서 컴포넌트를 재사용한다는 표현이 조금 애매한 것 같긴하지만... 함수형 컴포넌트의 경우 함수를 재호출하지 않는다고 생각하면 되겠다.)<br>
+
+React.memo는 props의 변경이 자주일어나는 컴포넌트에 사용하면 오히려 성능악화를 초래할 수 있으므로,<br>
+
+props의 변경이 자주일어나지 않는 컴포넌트에 사용하는 것이 적절하다.<br>
+
+#### 📌 useMemo와 useCallback
+
+useMemo는 프로젝트 내에서 직접 사용하지는 않았지만, 최적화 옵션으로 항상 언급되므로 학습해보았다.<br>
+
+기본적으로 React.memo와 사용방법을 제외하고는 매우 흡사하다고 한다.<br>
+
+React.memo가 컴포넌트의 결과를 Memoizing한 것과 달리,<br>
+
+useMemo는 함수의 결과 값을 Memoizing한다.<br>
+
+useCallback은 함수 자체를 Memoizing한다.<br>
+
+결국 useMemo와 useCallback의 차이는 값을 반환하는지, 함수를 반환하는지 차이이다.<br>
+
+프로젝트에서 useCallback은 여러곳에서 사용하였는데 대표적인 예시는 아래와 같다.<br>
+
+```javascript
+
+  const resetPlayer = useCallback(() => {
+    setPlayer({
+      pos: { x: STAGE_WIDTH / 2 - 2, y: 0 },
+      tetromino: randomTetromino().shape,
+      collided: false,
+    });
+  }, []);
+
+```
+player가 조종하는 현재 테트로미노를 reset하는 함수인데, 늘 같은 pos, tetromino, collided로 reset시킨다.<br>
+
+해당함수는 늘 같은 역할을 하므로, 이를 담고있는 컴포넌트가 re-rendering 될 때 새롭게 함수가 정의될 필요가 없다.<br>
+
+(물론 이것이 사용자에게 유의미한 차이로 받아들여지려면 어느정도 규모여야 할지 아직 잘 모르겠다... 하지만, 이러한 상황이 최적화 옵션을 사용하기 좋은 상황인 것 같기는 하다.)<br>
+
+학습을 하고 사용해 보기까지 하였지만, 역시 적재적소에 사용하지 않고 무분별하게 사용하면 오히려 성능이 악화될 수 있다는 점이 마음에 걸린다.<br>
+
+이와같은 최적화 문제는 개인의 판단보다는 꾸준히 학습하고 여러사람의 의견을 들어보는 것이 좋을 것 같다는 생각이 들었다.
