@@ -136,9 +136,9 @@ useState나 useContext로 선언하는 방법, const나 let으로 선언하는 �
 
 컴포넌트 내부에서 관리하는 변수인데, 값이 바뀔 때마다 렌더링이 필요하면 useState 를 쓰면 되고 아닐 경우 useRef 를 써야한다고 생각하면 되겠다.<br>
 
-#### 4️⃣ useCallback
+#### 4️⃣ useCallback, useMemo 그리고 React.memo
 
+참고자료 :<br>
 
-#### 5️⃣ useMemo
+[React 최적화, useMemo, useCallback, React.memo](https://ssangq.netlify.app/posts/react-memo-useMemo-useCallback)<br>
 
-#### +) React.memo
