@@ -102,9 +102,42 @@ useEffect의 원리는 배열을 돌며 변화에 따라 callback호출 제어�
 
 #### 3️⃣ useRef
 
+참고자료 : <br>
 
+[useRef()가 순수 자바스크립트 객체라는 의미를 곱씹어보기](https://minoo.medium.com/useref-%EA%B0%80-%EC%88%9C%EC%88%98-%EC%9E%90%EB%B0%94%EC%8A%A4%ED%81%AC%EB%A6%BD%ED%8A%B8-%EA%B0%9D%EC%B2%B4%EB%A5%BC-%EC%83%9D%EC%84%B1%ED%95%9C%EB%8B%A4%EB%8A%94-%EC%9D%98%EB%AF%B8%EB%A5%BC-%EA%B3%B1%EC%94%B9%EC%96%B4%EB%B3%B4%EA%B8%B0-8a0857fc5ebb)<br>
+
+React에서 ref는 DOM요소에 직접적인 접근을 할 때사용된다.<br>
+
+javascript에서와 같이 getElementById나 querySelector를 통해서도 접근할 수 있는데 왜 ref라는 것을 사용할까?<br>
+
+공식문서에 따르면 이 useRef의 목적은 .current 프로퍼티를 이용하여 가변값을 유지하는데에 있다.<br>
+
+나는 단순히 React는 내부적으로 Virtual Dom을 사용하는데, <br>
+
+직접 돔 조작을 할 경우 이 virtual Dom에 반영이 안되니까 가변값이 유지가 되지 않나보네 정도로 생각하였다.<br>
+
+전혀 잘못 생각한건 아니지만, useRef는 훨씬 더 큰 의미가 내포되어있었다.<br>
+
+그러고보면 createRef가 있는데 useRef라는 훅을 따로 만든 이유가 분명히 있을 것이었다.<br>
+
+useRef는 사실 Dom을 선택할 때만 사용할 수 있는 것이아니라 일반적인 변수를 선언할때도 사용 할 수가 있다.<br>
+
+함수형 컴포넌트는 반복해서 재실행되며 렌더링이 되는데, useState를 통한 상태값이 변경될 때에도 계속해서 함수는 재실행된다.<br>
+
+어떠한 가변값에 대해 기대하는 것이 리렌더링이라면 상관없지만, 그렇지 않은 경우라면 값을 어떻게 선언해야할까?<br>
+
+그에대한 답이 useRef이다.<br>
+
+useState나 useContext로 선언하는 방법, const나 let으로 선언하는 방법, 컴포넌트 외부에 선언하는 방법등은 모두 각각의 문제를 가지고 있다.<br>
+
+변화에 따라 리렌더링이 된다던지, 재할당으로 인한 메모리 문제라던지, 재사용성이 확 떨어진다던지 말이다.<br>
+
+결론적으로 useRef는 클래스의 인스턴스 프로퍼티와 같다고 생각면 된다고 한다.<br>
+
+컴포넌트 내부에서 관리하는 변수인데, 값이 바뀔 때마다 렌더링이 필요하면 useState 를 쓰면 되고 아닐 경우 useRef 를 써야한다고 생각하면 되겠다.<br>
 
 #### 4️⃣ useCallback
+
 
 #### 5️⃣ useMemo
 
